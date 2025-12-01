@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ConvinceMeDotCom – Post-Scarcity Society</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    /* ====== BASIC RESET ====== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", system-ui, sans-serif;
+      background: #f5f5f7;
+      color: #1d1d1f;
+      -webkit-font-smoothing: antialiased;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    button {
+      font: inherit;
+    }
+
+    /* ====== LAYOUT ====== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(20px);
+      background: rgba(245, 245, 247, 0.92);
+      border-bottom: 1px solid rgba(210, 210, 215, 0.9);
+    }
+    .nav-inner {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .logo-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+    }
+    .logo-sub {
+      font-size: 11px;
+      color: #86868b;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: #6e6e73;
+    }
+    .nav-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    main {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+    /* ====== HERO (APPLE-ISH) ====== */
+    .hero {
+      text-align: center;
+      padding: 40px 12px 32px;
+    }
+    .hero-kicker {
+      font-size: 13px;
+      color: #6e6e73;
+      margin-bottom: 6px;
+    }
+    .hero-title {
+      font-size: clamp(32px, 5vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      margin-bottom: 8px;
+    }
+    .hero-highlight {
+      display: inline-block;
+      background: linear-gradient(90deg, #0071e3, #00b3ff);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .hero-subtitle {
+      font-size: 17px;
+      line-height: 1.4;
+      color: #4b4b50;
+      max-width: 540px;
+      margin: 0 auto 16px;
+    }
+    .hero-note {
+      font-size: 12px;
+      color: #86868b;
+      margin-bottom: 16px;
+    }
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border-radius: 999px;
+      border: 1px solid transparent;
+      padding: 7px 16px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s, box-shadow 0.15s,
+        border-color 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #f5f5f7;
+      color: #1d1d1f;
+    }
+    .btn-primary {
+      background: #0071e3;
+      color: #ffffff;
+      box-shadow: 0 7px 18px rgba(0, 113, 227, 0.3);
+    }
+    .btn-primary:hover {
+      background: #0077ed;
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: #ffffff;
+      border-color: rgba(0, 0, 0, 0.1);
+    }
+    .btn-secondary:hover {
+      background: #f0f0f2;
+      transform: translateY(-1px);
+    }
+
+    /* ====== CONTENT LAYOUT ====== */
+    .content-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.2fr);
+      gap: 18px;
+      align-items: flex-start;
+    }
+    @media (max-width: 820px) {
+      .content-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 16px 18px 18px;
+      border: 1px solid rgba(210, 210, 215, 0.9);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .card-sub {
+      font-size: 12px;
+      color: #86868b;
+    }
+
+    /* ====== DEBATE LIST ====== */
+    .debate-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .debate-item {
+      padding: 10px 11px;
+      border-radius: 16px;
+      border: 1px solid rgba(210, 210, 215, 0.9);
+      background: #fafafa;
+      cursor: pointer;
+      transition: background 0.12s, border-color 0.12s,
+        transform 0.07s, box-shadow 0.12s;
+    }
+    .debate-item:hover {
+      background: #ffffff;
+      border-color: #0071e3;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+      transform: translateY(-1px);
+    }
+    .debate-item.active {
+      border-color: #0071e3;
+      box-shadow: 0 0 0 0.5px rgba(0, 113, 227, 0.5);
+      background: #ffffff;
+    }
+    .debate-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+    .debate-desc {
+      font-size: 12px;
+      color: #6e6e73;
+      margin-bottom: 4px;
+    }
+    .debate-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #86868b;
+    }
+    .debate-reactions-mini {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .badge-mini {
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      font-size: 11px;
+      background: #ffffff;
+    }
+
+    /* ====== DEBATE DETAIL ====== */
+    .detail-empty {
+      font-size: 12px;
+      color: #86868b;
+    }
+    .detail-title {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 4px;
+    }
+    .detail-desc {
+      font-size: 13px;
+      color: #4b4b50;
+      margin-bottom: 8px;
+    }
+    .detail-meta {
+      font-size: 11px;
+      color: #86868b;
+      margin-bottom: 10px;
+    }
+    .detail-meta span + span::before {
+      content: "• ";
+      margin: 0 4px;
+    }
+
+    .reactions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .reaction-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      font-size: 11px;
+      background: #f5f5f7;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.12s, border-color 0.12s, transform 0.07s;
+    }
+    .reaction-btn span.count {
+      font-size: 11px;
+      color: #6e6e73;
+    }
+    .reaction-btn.active {
+      border-color: #0071e3;
+      background: #e7f2ff;
+      transform: translateY(-1px);
+    }
+    .reaction-note {
+      font-size: 11px;
+      color: #6e6e73;
+      margin-bottom: 6px;
+    }
+    .debate-state {
+      font-size: 11px;
+      margin-bottom: 10px;
+    }
+
+    /* community tag colors */
+    .tag-agree { color: #18a34a; }
+    .tag-disagree { color: #d70015; }
+    .tag-mixed { color: #b35a00; }
+    .tag-learn { color: #0071e3; }
+    .tag-new { color: #6e6e73; }
+
+    /* ====== COMMUNITY DISCUSSION ====== */
+    .community-header {
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    .community-sub {
+      font-size: 11px;
+      color: #6e6e73;
+      margin-bottom: 8px;
+    }
+    .message-list {
+      max-height: 180px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .message-card {
+      border-radius: 10px;
+      border: 1px solid rgba(210, 210, 215, 0.9);
+      padding: 6px 8px;
+      background: #fafafa;
+      font-size: 12px;
+    }
+    .message-meta {
+      font-size: 10px;
+      color: #86868b;
+      margin-top: 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .textarea {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(210, 210, 215, 0.9);
+      padding: 6px 8px;
+      font-size: 12px;
+      resize: vertical;
+      min-height: 60px;
+      background: #fdfdfd;
+    }
+    .textarea:focus {
+      outline: none;
+      border-color: #0071e3;
+      box-shadow: 0 0 0 1px rgba(0, 113, 227, 0.2);
+      background: #ffffff;
+    }
+    .small-note {
+      font-size: 11px;
+      color: #86868b;
+      margin-top: 4px;
+    }
+
+    /* ====== PROFILE SIDE ====== */
+    .profile-label {
+      font-size: 12px;
+      color: #6e6e73;
+      margin-bottom: 4px;
+    }
+    .profile-name {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+    .profile-meta {
+      font-size: 11px;
+      color: #86868b;
+      margin-bottom: 10px;
+    }
+    .profile-section-title {
+      font-size: 12px;
+      font-weight: 500;
+      margin: 8px 0 4px;
+    }
+    .profile-chip-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 11px;
+    }
+    .profile-chip {
+      border-radius: 999px;
+      padding: 4px 8px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      background: #f8f8fa;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .profile-chip span.label {
+      font-weight: 500;
+    }
+
+    /* ====== MODAL (START DEBATE) ====== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+    }
+    .modal {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 16px 18px 18px;
+      max-width: 480px;
+      width: calc(100% - 32px);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(210, 210, 215, 0.9);
+      animation: modalIn 0.15s ease-out;
+    }
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .modal-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .modal-close {
+      border: none;
+      background: transparent;
+      font-size: 18px;
+      cursor: pointer;
+      line-height: 1;
+      color: #6e6e73;
+    }
+    .field {
+      margin-top: 8px;
+    }
+    .field label {
+      font-size: 12px;
+      color: #6e6e73;
+      display: block;
+      margin-bottom: 3px;
+    }
+    .input {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(210, 210, 215, 0.9);
+      padding: 6px 8px;
+      font-size: 13px;
+      background: #fdfdfd;
+    }
+    .input:focus {
+      outline: none;
+      border-color: #0071e3;
+      box-shadow: 0 0 0 1px rgba(0, 113, 227, 0.2);
+      background: #ffffff;
+    }
+    .modal-actions {
+      margin-top: 12px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      align-items: center;
+    }
+    .helper {
+      font-size: 11px;
+      color: #86868b;
+      margin-top: 4px;
+    }
+
+    footer {
+      font-size: 11px;
+      color: #86868b;
+      text-align: center;
+      padding: 16px 8px 24px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-inner">
+      <div class="logo">
+        <div class="logo-dot">?</div>
+        <span>ConvinceMeDotCom</span>
+        <span class="logo-sub">post-scarcity lab</span>
+      </div>
+      <div class="nav-right">
+        <div class="nav-pill" id="session-label-pill">
+          <span>Guest</span>
+          <span>·</span>
+          <span id="session-label-detail">initializing…</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-kicker">Welcome to</div>
+      <h1 class="hero-title">
+        the <span class="hero-highlight">Post-Scarcity Society</span>.
+      </h1>
+      <p class="hero-subtitle">
+        A place where ideas about future humans, abundance, and meaning
+        are not preached as truth, but <strong>tested in public</strong>.
+      </p>
+      <p class="hero-note">
+        Anyone can start a debate. Everyone falls into a community:
+        those who agree, disagree, feel mixed, or are just learning.
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="open-modal-btn">
+          Start a debate
+        </button>
+        <button class="btn btn-secondary" id="scroll-debates-btn">
+          Browse debates
+        </button>
+      </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <section class="content-grid" id="debates-section">
+      <!-- LEFT: Debates list + detail -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Debates</div>
+            <div class="card-sub">Pick one, join a community, and try to move each other.</div>
+          </div>
+          <button class="btn btn-secondary" id="open-modal-btn-secondary">
+            + Start debate
+          </button>
+        </div>
+        <div class="debate-list" id="debate-list"></div>
+      </div>
+
+      <div class="card">
+        <div id="detail-shell">
+          <p class="detail-empty">
+            Select a debate on the left, or start a new one.<br />
+            When you react, you join one of the communities:
+            <span class="tag-agree">agree</span>,
+            <span class="tag-disagree">disagree</span>,
+            <span class="tag-mixed">mixed</span>,
+            <span class="tag-learn">want to learn more</span>,
+            or <span class="tag-new">new here</span>.
+          </p>
+        </div>
+      </div>
+
+      <!-- RIGHT: Profile / your stance map -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">You in this universe</div>
+        </div>
+        <div>
+          <div class="profile-label">Signed in as</div>
+          <div class="profile-name" id="profile-name">Guest</div>
+          <div class="profile-meta" id="profile-meta"></div>
+
+          <div class="profile-section-title">Your current positions</div>
+          <div class="profile-chip-list" id="profile-positions">
+            <div class="small-note">
+              React to a debate to see it appear here. Later, when this is
+              multi-user, you'll see where you clash with others and there
+              will be a <strong>“Convince them”</strong> button.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL: Start debate -->
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">Start a debate</div>
+        <button class="modal-close" id="modal-close-btn" aria-label="Close">×</button>
+      </div>
+      <div class="helper">
+        Write it like you're talking to a real human who will push back.
+        This isn’t a speech. It’s an invitation.
+      </div>
+      <div class="field">
+        <label for="debate-title-input">Headline / claim</label>
+        <input
+          id="debate-title-input"
+          class="input"
+          placeholder="Example: In a real post-scarcity world, most people will lose motivation."
+        />
+      </div>
+      <div class="field">
+        <label for="debate-desc-input">Context (optional but helpful)</label>
+        <textarea
+          id="debate-desc-input"
+          class="textarea"
+          placeholder="Give just enough context for someone to agree, disagree, or say: I need to learn more."
+        ></textarea>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="modal-cancel-btn">Cancel</button>
+        <button class="btn btn-primary" id="modal-publish-btn">Publish debate</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    ConvinceMeDotCom · v0.2 prototype. Everything here is speculative thinking,
+    not doctrine, advice, or absolute truth.
+  </footer>
+
+  <script>
+    // ====== SESSION / GUEST LABEL ======
+    function initSession() {
+      let session = JSON.parse(localStorage.getItem("cm_session") || "null");
+      const now = new Date();
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "Unknown";
+      if (!session) {
+        session = {
+          id: "guest-" + Math.random().toString(16).slice(2),
+          createdAt: now.toISOString(),
+          timeZone: tz,
+        };
+        localStorage.setItem("cm_session", JSON.stringify(session));
+      }
+      const createdDate = new Date(session.createdAt);
+      const detail = `${tz}, since ${createdDate.toLocaleDateString()} ${createdDate.toLocaleTimeString(
+        [],
+        { hour: "2-digit", minute: "2-digit" }
+      )}`;
+      document.getElementById("session-label-detail").textContent = detail;
+      document.getElementById("profile-name").textContent = "Guest";
+      document.getElementById("profile-meta").textContent = detail;
+      return session;
+    }
+
+    const session = initSession();
+
+    // ====== DATA MODEL ======
+    const reactionsConfig = {
+      agree: {
+        label: "Agree",
+        tagClass: "tag-agree",
+        description:
+          "You think this claim is mostly right. Your job is to convince everyone else.",
+      },
+      disagree: {
+        label: "Disagree",
+        tagClass: "tag-disagree",
+        description:
+          "You think this claim is mostly wrong. Your job is to show the holes clearly.",
+      },
+      mixed: {
+        label: "Mixed",
+        tagClass: "tag-mixed",
+        description:
+          "You see good and bad. You live in the grey zone. Help both sides see each other.",
+      },
+      learn: {
+        label: "Want to learn more",
+        tagClass: "tag-learn",
+        description:
+          "You're not ready to commit. Ask sharp questions. Force everyone else to be clear.",
+      },
+      new: {
+        label: "I'm new to this",
+        tagClass: "tag-new",
+        description:
+          "You’ve never really thought about this. Perfect. You’re the control group.",
+      },
+    };
+
+    let debates = [
+      {
+        id: "d1",
+        title:
+          "In a true post-scarcity society, most humans will lose their motivation.",
+        description:
+          "If all basic needs are permanently solved, will people still wake up with a fight in them, or drift into comfortable numbness?",
+        createdBy: "Guest @ this device",
+        createdAt: new Date().toLocaleString(),
+        reactions: { agree: 0, disagree: 0, mixed: 0, learn: 0, new: 0 },
+      },
+      {
+        id: "d2",
+        title:
+          "Post-scarcity will not make people equal. It will just shift what is scarce.",
+        description:
+          "Once food, shelter, and money are abundant, new scarcity appears: attention, love, status, meaning. Does inequality just move to a new dimension?",
+        createdBy: "Guest @ this device",
+        createdAt: new Date().toLocaleString(),
+        reactions: { agree: 0, disagree: 0, mixed: 0, learn: 0, new: 0 },
+      },
+    ];
+
+    // userReactions[debateId] = "agree" | "disagree" | ...
+    let userReactions = {};
+    // messages: each = {id, debateId, stance, author, body, createdAt}
+    let messages = [];
+
+    let activeDebateId = debates.length ? debates[0].id : null;
+
+    const debateListEl = document.getElementById("debate-list");
+    const detailShell = document.getElementById("detail-shell");
+    const profilePositionsEl = document.getElementById("profile-positions");
+
+    // ====== RENDER FUNCTIONS ======
+    function renderDebateList() {
+      debateListEl.innerHTML = "";
+      if (!debates.length) {
+        debateListEl.innerHTML =
+          '<p class="detail-empty">No debates yet. Start the first one.</p>';
+        activeDebateId = null;
+        detailShell.innerHTML =
+          '<p class="detail-empty">Start a debate to see it here.</p>';
+        updateProfilePositions();
+        return;
+      }
+
+      debates.forEach((debate) => {
+        const div = document.createElement("div");
+        div.className =
+          "debate-item" + (debate.id === activeDebateId ? " active" : "");
+        const r = debate.reactions;
+        const myStance = userReactions[debate.id];
+
+        div.innerHTML = `
+          <div class="debate-title">
+            ${debate.title}
+            ${
+              myStance
+                ? `<span style="font-size:11px; color:#6e6e73;"> · You: ${
+                    reactionsConfig[myStance].label
+                  }</span>`
+                : ""
+            }
+          </div>
+          <div class="debate-desc">${debate.description}</div>
+          <div class="debate-meta">
+            <span>${debate.createdBy}</span>
+            <div class="debate-reactions-mini">
+              <span class="badge-mini">A: ${r.agree}</span>
+              <span class="badge-mini">D: ${r.disagree}</span>
+              <span class="badge-mini">M: ${r.mixed}</span>
+              <span class="badge-mini">L: ${r.learn}</span>
+              <span class="badge-mini">N: ${r.new}</span>
+            </div>
+          </div>
+        `;
+        div.addEventListener("click", () => {
+          activeDebateId = debate.id;
+          renderDebateList();
+          renderDetail();
+        });
+        debateListEl.appendChild(div);
+      });
+    }
+
+    function computeDebateState(debate) {
+      const r = debate.reactions;
+      const counts = Object.values(r);
+      const nonZero = counts.filter((c) => c > 0).length;
+      if (nonZero === 0) {
+        return "No communities formed yet. Honest silence.";
+      }
+      if (nonZero === 1) {
+        return "Everyone who reacted is in the same community. Debate might be ending, or you all might be missing something.";
+      }
+      return "Multiple communities are active. This is where “ConvinceMe” actually happens.";
+    }
+
+    function renderDetail() {
+      const debate = debates.find((d) => d.id === activeDebateId);
+      if (!debate) {
+        detailShell.innerHTML =
+          '<p class="detail-empty">Select a debate or start one.</p>';
+        return;
+      }
+      const myStance = userReactions[debate.id] || null;
+      const r = debate.reactions;
+
+      let reactionsHtml = "";
+      for (const key of Object.keys(reactionsConfig)) {
+        const cfg = reactionsConfig[key];
+        const active = myStance === key ? "active" : "";
+        reactionsHtml += `
+          <button class="reaction-btn ${active}" data-stance="${key}">
+            <span>${cfg.label}</span>
+            <span class="count">(${r[key]})</span>
+          </button>
+        `;
+      }
+
+      const stateText = computeDebateState(debate);
+      const communityText = myStance
+        ? `<span class="${reactionsConfig[myStance].tagClass}">${
+            reactionsConfig[myStance].label
+          }</span> community`
+        : "no community yet";
+
+      const missionText = myStance
+        ? reactionsConfig[myStance].description
+        : "React above to fall into a community. Once this is multi-user, people who disagree with you will see a “Convince them” button attached to your stance.";
+
+      detailShell.innerHTML = `
+        <div>
+          <div class="detail-title">${debate.title}</div>
+          <div class="detail-desc">${debate.description}</div>
+          <div class="detail-meta">
+            <span>Started by ${debate.createdBy}</span>
+            <span>On ${debate.createdAt}</span>
+            <span>You are in <strong>${communityText}</strong></span>
+          </div>
+
+          <div class="reactions-row">
+            ${reactionsHtml}
+          </div>
+          <div class="reaction-note">
+            Your reaction decides your community. People in other communities
+            will eventually get <strong>“Convince them”</strong> or
+            <strong>“Help them learn”</strong> buttons aimed at you.
+          </div>
+          <div class="debate-state">${stateText}</div>
+
+          ${
+            myStance
+              ? `
+            <div class="community-header">
+              ${reactionsConfig[myStance].label} community discussion
+            </div>
+            <div class="community-sub">
+              ${missionText}
+            </div>
+            <div class="message-list" id="message-list"></div>
+            <textarea
+              id="message-input"
+              class="textarea"
+              placeholder="Explain your reasoning as if you genuinely want someone from another community to understand, not just lose."
+            ></textarea>
+            <div style="display:flex; justify-content:flex-end; margin-top:6px; gap:8px; align-items:center;">
+              <button class="btn btn-secondary" id="post-message-btn">Post message</button>
+            </div>
+            <div class="small-note">
+              For now, this only lives in your browser. In a future version, these threads will be shared with everyone in your community.
+            </div>
+          `
+              : `
+            <div class="community-header">No community yet</div>
+            <div class="community-sub">
+              Once you hit a reaction above, you'll drop into a community space
+              (agree / disagree / mixed / learning / new) with its own debate thread.
+            </div>
+          `
+          }
+        </div>
+      `;
+
+      // Attach reaction handlers
+      detailShell.querySelectorAll(".reaction-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const stance = btn.getAttribute("data-stance");
+          setReaction(debate.id, stance);
+        });
+      });
+
+      // Render messages if in a stance
+      if (myStance) {
+        renderMessages(debate.id, myStance);
+        const postBtn = document.getElementById("post-message-btn");
+        postBtn.addEventListener("click", () => {
+          const textarea = document.getElementById("message-input");
+          const body = textarea.value.trim();
+          if (!body) {
+            alert("Write something before posting.");
+            return;
+          }
+          messages.unshift({
+            id: "m" + (messages.length + 1),
+            debateId: debate.id,
+            stance: myStance,
+            author: "You",
+            body,
+            createdAt: new Date().toLocaleString(),
+          });
+          textarea.value = "";
+          renderMessages(debate.id, myStance);
+        });
+      }
+
+      updateProfilePositions();
+    }
+
+    function renderMessages(debateId, stance) {
+      const listEl = document.getElementById("message-list");
+      if (!listEl) return;
+      const filtered = messages.filter(
+        (m) => m.debateId === debateId && m.stance === stance
+      );
+      listEl.innerHTML = "";
+      if (!filtered.length) {
+        listEl.innerHTML =
+          '<div class="small-note">No messages from this community yet. You can be the first voice.</div>';
+        return;
+      }
+      filtered.forEach((m) => {
+        const div = document.createElement("div");
+        div.className = "message-card";
+        div.innerHTML = `
+          <div>${m.body}</div>
+          <div class="message-meta">
+            <span>${m.author}</span>
+            <span>${m.createdAt}</span>
+          </div>
+        `;
+        listEl.appendChild(div);
+      });
+    }
+
+    function updateProfilePositions() {
+      profilePositionsEl.innerHTML = "";
+      const entries = Object.entries(userReactions);
+      if (!entries.length) {
+        profilePositionsEl.innerHTML =
+          '<div class="small-note">No positions yet. React to a debate to see it here. Later, this will be used to highlight people who see the world differently from you with a <strong>“Convince them”</strong> or <strong>“Help them learn”</strong> button.</div>';
+        return;
+      }
+      entries.forEach(([debateId, stance]) => {
+        const debate = debates.find((d) => d.id === debateId);
+        if (!debate) return;
+        const cfg = reactionsConfig[stance];
+        const chip = document.createElement("div");
+        chip.className = "profile-chip";
+        chip.innerHTML = `
+          <span class="label ${cfg.tagClass}">${cfg.label}</span>
+          <span>·</span>
+          <span>${debate.title}</span>
+        `;
+        profilePositionsEl.appendChild(chip);
+      });
+    }
+
+    // ====== REACTION LOGIC ======
+    function setReaction(debateId, newStance) {
+      const debate = debates.find((d) => d.id === debateId);
+      if (!debate) return;
+
+      const prev = userReactions[debateId];      // your previous stance (if any)
+      const started = debateHasStarted(debateId); // has anyone posted yet?
+
+      // ===== BEFORE DEBATE STARTS =====
+      // Free sandbox: people can change or undo their reaction.
+      if (!started) {
+        // 1) No previous stance → just join this community
+        if (!prev) {
+          debate.reactions[newStance] = (debate.reactions[newStance] || 0) + 1;
+          userReactions[debateId] = newStance;
+        }
+        // 2) Clicking the same stance again → undo (back to neutral)
+        else if (prev === newStance) {
+          debate.reactions[prev] = Math.max(0, debate.reactions[prev] - 1);
+          delete userReactions[debateId]; // no stance anymore
+        }
+        // 3) Switching stance before debate starts → no popup, just move
+        else {
+          debate.reactions[prev] = Math.max(0, debate.reactions[prev] - 1);
+          debate.reactions[newStance] = (debate.reactions[newStance] || 0) + 1;
+          userReactions[debateId] = newStance;
+        }
+
+        renderDebateList();
+        renderDetail();
+        return;
+      }
+
+      // ===== AFTER DEBATE STARTS =====
+      // Now they must hold *some* stance. No going back to neutral.
+      if (!prev) {
+        // First stance AFTER debate started → allow without popup
+        debate.reactions[newStance] = (debate.reactions[newStance] || 0) + 1;
+        userReactions[debateId] = newStance;
+      } else if (prev === newStance) {
+        // Already in this community; can't undo to neutral now
+        return;
+      } else {
+        // Switching from one community to another AFTER debate started → confirm
+        const fromLabel = reactionsConfig[prev].label;
+        const toLabel = reactionsConfig[newStance].label;
+
+        const ok = confirm(
+          `You are changing your stance from "${fromLabel}" to "${toLabel}".\n\n` +
+          "Maybe the debate (or people from other communities) helped you see things differently.\n" +
+          "Do you want to proceed with this change?"
+        );
+
+        if (!ok) {
+          // User cancelled; keep old community
+          return;
+        }
+
+        debate.reactions[prev] = Math.max(0, debate.reactions[prev] - 1);
+        debate.reactions[newStance] = (debate.reactions[newStance] || 0) + 1;
+        userReactions[debateId] = newStance;
+      }
+
+      renderDebateList();
+      renderDetail();
+    }
+
+
+
+    // ====== MODAL HANDLING ======
+    const modalBackdrop = document.getElementById("modal-backdrop");
+    const openModalBtn = document.getElementById("open-modal-btn");
+    const openModalBtn2 = document.getElementById("open-modal-btn-secondary");
+    const closeModalBtn = document.getElementById("modal-close-btn");
+    const cancelModalBtn = document.getElementById("modal-cancel-btn");
+    const publishBtn = document.getElementById("modal-publish-btn");
+
+    function openModal() {
+      modalBackdrop.style.display = "flex";
+      document.getElementById("debate-title-input").focus();
+    }
+    function closeModal() {
+      modalBackdrop.style.display = "none";
+      document.getElementById("debate-title-input").value = "";
+      document.getElementById("debate-desc-input").value = "";
+    }
+
+    openModalBtn.addEventListener("click", openModal);
+    openModalBtn2.addEventListener("click", openModal);
+    closeModalBtn.addEventListener("click", closeModal);
+    cancelModalBtn.addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    publishBtn.addEventListener("click", () => {
+      const title = document
+        .getElementById("debate-title-input")
+        .value.trim();
+      const desc = document
+        .getElementById("debate-desc-input")
+        .value.trim();
+      if (!title) {
+        alert("Give your debate a headline / claim.");
+        return;
+      }
+      const now = new Date();
+      const label = `Guest @ ${Intl.DateTimeFormat().resolvedOptions().timeZone}`;
+      const debate = {
+        id: "d" + (debates.length + 1),
+        title,
+        description: desc || "No extra context provided.",
+        createdBy: label,
+        createdAt: now.toLocaleString(),
+        reactions: { agree: 0, disagree: 0, mixed: 0, learn: 0, new: 0 },
+      };
+      debates.unshift(debate);
+      activeDebateId = debate.id;
+      closeModal();
+      renderDebateList();
+      renderDetail();
+      // Scroll list into view on small screens
+      document
+        .getElementById("debates-section")
+        .scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    // ====== SCROLL BUTTON ======
+    document
+      .getElementById("scroll-debates-btn")
+      .addEventListener("click", () => {
+        document
+          .getElementById("debates-section")
+          .scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+    // ====== INIT ======
+    renderDebateList();
+    renderDetail();
+    updateProfilePositions();
+
+function debateHasStarted(debateId) {
+  // Debate is considered "started" once at least one message exists
+  return messages.some((m) => m.debateId === debateId);
+}
+
+  </script>
+</body>
+</html>
